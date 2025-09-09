@@ -1,0 +1,389 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="prithiviraj" content="width=device-width, initial-scale=1" />
+  <title>prithi shop— Big Store </title>
+  <meta name="prithivi" content="web development project">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1020; -#1BE935-panel:#121a32; --muted:#aab3c5; --text:#e8ecf5; --brand:#7c5cff; --brand-2:#1ee0e0; --accent:#ffc857;
+      --radius:18px; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;background:radial-gradient(1200px 800px at 10% -10%, #1c2550 0%, transparent 60%), radial-gradient(1000px 600px at 110% 10%, #1a3a3a 0%, transparent 60%), var(--bg);color:var(--text)}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:1240px;margin-inline:auto;padding:0 20px}/* Header */
+header{position:sticky;top:0;z-index:60;background:rgba(11,16,32,0.6);backdrop-filter:saturate(140%) blur(8px);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-2));box-shadow:0 4px 16px rgba(124,92,255,.55)}
+.menu{display:flex;gap:12px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid rgba(255,255,255,.12);border-radius:999px;color:var(--muted);font-size:13px}
+.input{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:999px;color:var(--text);padding:10px 12px;min-width:220px}
+.select{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;color:var(--text);padding:10px}
+.cta{padding:10px 14px;border-radius:999px;background:linear-gradient(135deg,var(--brand),var(--brand-2));border:0;color:white;font-weight:700;box-shadow:0 6px 18px rgba(28,224,224,.25);cursor:pointer}
+.ghost{padding:10px 14px;border-radius:999px;background:transparent;border:1px solid rgba(255,255,255,.15);color:var(--text);font-weight:600;cursor:pointer}
+.icon-btn{position:relative;display:inline-flex;align-items:center;gap:8px}
+.badge{position:absolute;top:-6px;right:-6px;background:var(--accent);color:#111;padding:2px 6px;border-radius:999px;font-size:11px;font-weight:800}
+
+/* Hero */
+.hero{padding:70px 0 20px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+h1{font-size:clamp(34px,4.5vw,56px);line-height:1.05;margin:14px 0 10px}
+.lead{font-size:clamp(16px,2vw,19px);color:#cfd6e6;margin-bottom:22px}
+.hero-card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);padding:18px;border-radius:var(--radius);box-shadow:var(--shadow)}
+.hero-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+
+/* Toolbar */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:14px}
+.filters{display:flex;gap:10px;flex-wrap:wrap}
+
+/* Layout */
+main{padding:20px 0 60px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);padding:14px;border-radius:var(--radius);box-shadow:var(--shadow)}
+.product{display:flex;flex-direction:column;gap:10px}
+.product img{border-radius:12px;aspect-ratio:1/1;object-fit:cover;background:#0c132b}
+.price{display:flex;align-items:center;gap:8px}
+.price .old{color:#aab3c5;text-decoration:line-through}
+
+/* Sections */
+section{padding:60px 0;border-top:1px solid rgba(255,255,255,.06)}
+h2{font-size:clamp(24px,3vw,34px);margin:0 0 14px}
+p{color:#c7d0e4}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.category{padding:16px;border-radius:14px;border:1px dashed rgba(255,255,255,.12);background:rgba(255,255,255,.03);text-align:center}
+
+/* Cart Drawer */
+.drawer{position:fixed;top:0;right:-420px;width:min(420px,95vw);height:100%;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border-left:1px solid rgba(255,255,255,.12);box-shadow:-10px 0 30px rgba(0,0,0,.4);transition:right .35s ease;z-index:70;display:flex;flex-direction:column}
+.drawer.open{right:0}
+.drawer header{position:sticky;top:0;border:0;background:rgba(0,0,0,.25)}
+.drawer .content{padding:16px;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.cart-row{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center}
+.cart-row img{width:64px;height:64px;border-radius:10px;object-fit:cover}
+.qty{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:4px 8px}
+.drawer footer{margin-top:auto;padding:16px;border-top:1px solid rgba(255,255,255,.08)}
+
+/* Foot */
+footer{padding:40px 0;color:#b8c2d9}
+
+/* Modal */
+.backdrop{position:fixed;inset:0;background:rgba(7,10,22,.6);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:22px;z-index:100}
+.modal{width:min(720px,96vw);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.55);overflow:hidden}
+.modal header{position:relative;background:linear-gradient(135deg,var(--brand),var(--brand-2));border:0}
+.modal header .nav{padding:12px 16px}
+.modal header h3{margin:0;font-size:18px}
+.modal .content{padding:20px}
+.modal .actions{display:flex;gap:10px;justify-content:flex-end;padding:0 20px 20px}
+.hidden{display:none}
+
+/* Responsive */
+@media (max-width: 1200px){.grid{grid-template-columns:repeat(3,1fr)}.categories{grid-template-columns:repeat(5,1fr)}}
+@media (max-width: 900px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.categories{grid-template-columns:repeat(3,1fr)}}
+@media (max-width: 640px){.menu{flex-wrap:wrap}.grid{grid-template-columns:1fr}.categories{grid-template-columns:repeat(2,1fr)}}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><div class="logo" aria-hidden="true"></div> ShopMax</div>
+      <div class="menu" role="search">
+        <input id="globalSearch" class="input" placeholder="Search products… (⌘/Ctrl + K)" aria-label="Search" />
+        <select id="navCategory" class="select" aria-label="Categories">
+          <option value="all">All Categories</option>
+        </select>
+        <button class="ghost" id="surpriseBtn">🎲 Surprise</button>
+        <button class="icon-btn ghost" id="openCart" aria-label="Open cart">🛒<span id="cartCount" class="badge">0</span></button>
+      </div>
+    </div>
+  </header>  <div class="container hero">
+    <div>
+      <span class="chip">Big Sale • Free shipping over $49</span>
+      <h1>All your favorites in one big, beautiful store.</h1>
+      <p class="lead">Packed with categories, filters, quick views, a cart drawer, and a random promo modal that pops at unpredictable times. Use this as a starter for selling many products.</p>
+      <div class="hero-grid">
+        <div class="hero-card">
+          <strong>Fast filters.</strong>
+          <p>Type to search, pick a category, sort, and filter by price instantly.</p>
+        </div>
+        <div class="hero-card">
+          <strong>Cart drawer.</strong>
+          <p>Add items without leaving the page. Quantities, totals, and checkout.</p>
+        </div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop" alt="Colorful sneakers" />
+    </div>
+  </div>  <main class="container">
+    <div class="toolbar">
+      <div class="filters">
+        <select id="filterCategory" class="select" aria-label="Filter by category"></select>
+        <select id="sortBy" class="select" aria-label="Sort by">
+          <option value="pop">Sort: Popular</option>
+          <option value="new">Sort: Newest</option>
+          <option value="low">Sort: Price Low→High</option>
+          <option value="<hi></hi>gh">Sort: Price High→Low</option>
+        </select>
+        <label class="chip">Max price $<input id="maxPrice" type="number" min="0" step="10" value="1000" class="input" style="width:120px"/></label>
+      </div>
+      <div class="filters">
+        <button class="ghost" id="resetFilters">Reset</button>
+        <button class="cta" id="loadMore">Load more</button>
+      </div>
+    </div><section aria-labelledby="categoriesTitle">
+  <h2 id="categoriesTitle">Top Categories</h2>
+  <div id="categoryGrid" class="categories"></div>
+</section>
+
+<section aria-labelledby="productsTitle">
+  <h2 id="productsTitle">Products</h2>
+  <div id="productGrid" class="grid" aria-live="polite"></div>
+</section>
+
+  </main>  <footer>
+    <div class="container" style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+      <div>
+        <div class="brand" style="margin-bottom:8px"><div class="logo"></div> ShopMax</div>
+        <p>Built for speed and scale. Replace placeholder data with your own API later.</p>
+      </div>
+      <div>
+        <strong>Shop</strong>
+        <ul>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Best Sellers</a></li>
+          <li><a href="#">Gift Cards</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Help</strong>
+        <ul>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Newsletter</strong>
+        <p>Get deals and drops.</p>
+        <div style="display:flex;gap:8px">
+          <input id="email" class="input" placeholder="you@example.com" />
+          <button class="cta" id="join">Join</button>
+        </div>
+      </div>
+    </div>
+    <div class="container" style="opacity:.6;margin-top:20px">© <span id="year"></span> ShopMax. All rights reserved.</div>
+  </footer>  <!-- Cart Drawer -->  <aside id="cart" class="drawer" aria-label="Shopping cart" aria-hidden="true">
+    <header>
+      <div class="nav">
+        <strong>🛒 Your Cart</strong>
+        <button class="ghost" id="closeCart">Close</button>
+      </div>
+    </header>
+    <div class="content" id="cartItems"></div>
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <strong>Total</strong>
+        <strong id="cartTotal">$0.00</strong>
+      </div>
+      <button class="cta" style="width:100%" id="checkout">Checkout</button>
+    </footer>
+  </aside>  <!-- Quick View / Product Modal -->  <div id="quickViewBackdrop" class="backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document">
+      <header>
+        <div class="nav">
+          <h3 id="qvTitle">Quick View</h3>
+          <button class="ghost" id="qvClose" aria-label="Close">✕</button>
+        </div>
+      </header>
+      <div class="content" id="qvContent"></div>
+      <div class="actions">
+        <button class="ghost" id="qvRandom">Show another random</button>
+        <button class="cta" id="qvAdd">Add to cart</button>
+      </div>
+    </div>
+  </div>  <!-- Random Promo Modal -->  <div id="promoBackdrop" class="backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document">
+      <header>
+        <div class="nav">
+          <h3>🎁 Surprise Deal</h3>
+          <button class="ghost" id="promoClose" aria-label="Close">✕</button>
+        </div>
+      </header>
+      <div class="content">
+        <p style="font-size:18px"><strong id="promoHeadline">Spin the wheel of savings!</strong></p>
+        <p id="promoCopy">A random discount appears at random times. Today might be your lucky day ✨</p>
+        <div style="display:flex;gap:8px">
+          <button class="cta" id="applyPromo">Apply deal</button>
+          <button class="ghost" id="dismissPromo">No thanks</button>
+        </div>
+      </div>
+    </div>
+  </div>  <script>
+  // ===== Dummy Catalog =====
+  const CATEGORIES = [
+    'Sneakers','Apparel','Accessories','Electronics','Home','Beauty','Outdoors','Toys','Books','Grocery','Pets','Office'
+  ];
+
+  const IMAGES = {
+    Sneakers:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=800&auto=format&fit=crop',
+    Apparel:'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=800&auto=format&fit=crop',
+    Accessories:'https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?q=80&w=800&auto=format&fit=crop',
+    Electronics:'https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop',
+    Home:'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=800&auto=format&fit=crop',
+    Beauty:'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=800&auto=format&fit=crop',
+    Outdoors:'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=800&auto=format&fit=crop',
+    Toys:'https://images.unsplash.com/photo-1585366119957-e9730b6d0f10?q=80&w=800&auto=format&fit=crop',
+    Books:'https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=800&auto=format&fit=crop',
+    Grocery:'https://images.unsplash.com/photo-1506807803488-8eafc15316c1?q=80&w=800&auto=format&fit=crop',
+    Pets:'https://images.unsplash.com/photo-1517849845537-4d257902454a?q=80&w=800&auto=format&fit=crop',
+    Office:'https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800&auto=format&fit=crop'
+  };
+
+  const rand = (min, max) => Math.floor(Math.random()*(max-min+1))+min;
+  const pick = arr => arr[Math.floor(Math.random()*arr.length)];
+
+  const CATALOG = Array.from({length: 72}).map((_,i)=>{
+    const cat = pick(CATEGORIES);
+    const price = rand(9,399) + .99;
+    const old = Math.random() < .35 ? (price + rand(10,60)) : null;
+    const rating = (Math.random()*2+3).toFixed(1); // 3.0 - 5.0
+    return {
+      id: 'sku_'+(i+1),
+      name: `${cat} Item ${i+1}`,
+      category: cat,
+      price: +price.toFixed(2),
+      oldPrice: old ? +old.toFixed(2) : null,
+      rating: +rating,
+      image: IMAGES[cat],
+      desc: 'High‑quality product with premium materials and great reviews. Perfect for daily use.'
+    }
+  });
+
+  // ===== State =====
+  let shown = 16; // products shown in grid
+  let cart = JSON.parse(localStorage.getItem('shopmax_cart')||'[]');
+  let promo = JSON.parse(localStorage.getItem('shopmax_promo')||'{}');
+  const qs = s => document.querySelector(s);
+  const qsa = s => Array.from(document.querySelectorAll(s));
+
+  // ===== Init UI =====
+  const productGrid = qs('#productGrid');
+  const cartCount = qs('#cartCount');
+  const cartDrawer = qs('#cart');
+  const cartItems = qs('#cartItems');
+  const cartTotal = qs('#cartTotal');
+  const navCategory = qs('#navCategory');
+  const filterCategory = qs('#filterCategory');
+  const globalSearch = qs('#globalSearch');
+  const sortBy = qs('#sortBy');
+  const maxPrice = qs('#maxPrice');
+  const loadMore = qs('#loadMore');
+  const resetFilters = qs('#resetFilters');
+  const categoryGrid = qs('#categoryGrid');
+
+  const year = new Date().getFullYear();
+  qs('#year').textContent = year;
+
+  // Populate categories
+  function populateCategories(){
+    CATEGORIES.forEach(c=>{
+      const opt = document.createElement('option');
+      opt.value = c; opt.textContent = c;
+      navCategory.appendChild(opt.cloneNode(true));
+    });
+    filterCategory.innerHTML = '<option value="all">All</option>' + CATEGORIES.map(c=>`<option value="${c}">${c}</option>`).join('');
+    categoryGrid.innerHTML = CATEGORIES.map(c=>`
+      <a class="category" data-category="${c}" href="#productsTitle">
+        <strong>${c}</strong>
+        <div style="height:100px;margin-top:8px;overflow:hidden;border-radius:10px"><img alt="${c}" src="${IMAGES[c]}" /></div>
+      </a>`).join('');
+  }
+
+  // Render products
+  function formatPrice(n){return '$'+n.toFixed(2)}
+
+  function getFiltered(){
+    const term = globalSearch.value.trim().toLowerCase();
+    const cat = (filterCategory.value||'all');
+    const navCat = (navCategory.value||'all');
+    const activeCat = navCat!=='all' ? navCat : cat;
+    let items = CATALOG.filter(p => (!term || p.name.toLowerCase().includes(term)));
+    if(activeCat!=='all') items = items.filter(p=>p.category===activeCat);
+    const ceiling = parseFloat(maxPrice.value)||Infinity;
+    items = items.filter(p=>p.price <= ceiling);
+
+    const sort = sortBy.value;
+    if(sort==='low') items.sort((a,b)=>a.price-b.price);
+    else if(sort==='high') items.sort((a,b)=>b.price-a.price);
+    else if(sort==='new') items.sort((a,b)=>b.id.localeCompare(a.id));
+    else items.sort((a,b)=>b.rating-a.rating);
+    return items;
+  }
+
+  function renderGrid(){
+    const items = getFiltered().slice(0, shown);
+    productGrid.innerHTML = items.map(p=>`
+      <article class="card product" data-sku="${p.id}">
+        <img src="${p.image}" alt="${p.name}" loading="lazy"/>
+        <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
+          <div>
+            <strong>${p.name}</strong>
+            <div style="opacity:.7;font-size:13px">${p.category} • ⭐ ${p.rating}</div>
+          </div>
+          <button class="ghost" data-quick="${p.id}">Quick view</button>
+        </div>
+        <div class="price">
+          <strong>${formatPrice(p.price)}</strong>
+          ${p.oldPrice?`<span class="old">${formatPrice(p.oldPrice)}</span>`:''}
+        </div>
+        <button class="cta" data-add="${p.id}">Add to cart</button>
+      </article>`).join('');
+  }
+
+  // Category cards click
+  categoryGrid?.addEventListener('click', (e)=>{
+    const card = e.target.closest('.category');
+    if(!card) return;
+    const cat = card.dataset.category;
+    filterCategory.value = cat;
+    navCategory.value = 'all';
+    shown = 16; renderGrid();
+  });
+
+  // Load more
+  loadMore.addEventListener('click', ()=>{ shown += 16; renderGrid(); });
+
+  // Filters
+  [globalSearch, navCategory, filterCategory, sortBy, maxPrice].forEach(el=>{
+    el.addEventListener('input', ()=>{ shown = 16; renderGrid(); });
+    el.addEventListener('change', ()=>{ shown = 16; renderGrid(); });
+  });
+
+  // Keyboard focus search
+  window.addEventListener('keydown', (e)=>{
+    if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='k'){
+      e.preventDefault(); globalSearch.focus();
+    }
+  })
+
+  // ===== Cart =====
+  function saveCart(){ localStorage.setItem('shopmax_cart', JSON.stringify(cart)); }
+  function updateCartBadge(){ cartCount.textContent = cart.reduce((n,i)=>n+i.qty,0); }
+  function addToCart(id, qty=1){
+    const item = CATALOG.find(p=>p.id===id);
+    const existing = cart.find(i=>i.id===id);
+    if(existing) existing.qty += qty; else cart.push({id, qty});
+    saveCart(); updateCartBadge(); renderCart();
+  }
+  function removeFromCart(id){ cart = cart.filter(i=>i.id!==id); saveCart(); updateCartBadge(); renderCart(); }
+  function setQty(id, q){ const it = cart.find(i=>i.id===id); if(!it) return; it.qty = Math.max(1, q|0); saveCart(); updateCartBadge(); renderCart(); }
+  function cartTotalCalc(){return cart.reduce((sum,i)=>{const p = CATALOG.find(x=>x.id===i.id); return sum + (p?p.price:0)*i.qty},0)}
+
+  function renderCart(){
+    if(cart.length===0){ cartItems.innerHTML = '<p>Your cart is empty.</p>'; cartTotal.textContent = '$0.00'; return; }
